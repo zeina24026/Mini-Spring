@@ -1,0 +1,57 @@
+body {
+    background: linear-gradient(120deg, #1e1e2f, #2b2b45);
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Centrer les formulaires */
+.auth-container {
+    max-width: 400px;
+    margin: 100px auto;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+/* Titres */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Inputs */
+.form-control {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+}
+
+/* Bouton */
+.btn-custom {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #4a6cf7;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-custom:hover {
+    background: #3a57d6;
+}
+
+/* Texte secondaire */
+.text-small {
+    text-align: center;
+    margin-top: 15px;
+    opacity: 0.8;
+}

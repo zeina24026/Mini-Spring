@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Task - Smart Agenda</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/style/edit-task.css}">
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1><i class="fas fa-edit"></i> Edit Task</h1>
+        <p>Modify your task details</p>
+    </div>
+
+    <div class="form-body">
+        <div id="successMsg" class="success-message">
+            <i class="fas fa-check-circle"></i> Task updated successfully!
+        </div>
+        <div id="errorMsg" class="error-message"></div>
+
+        <form id="editTaskForm" th:action="@{/task/update}" method="post">
+            <input type="hidden" name="id" th:value="${task.id}">
+
+            <div class="form-group">
+                <label><i class="fas fa-tasks"></i> Title</label>
+                <input type="text" name="title" th:value="${task.title}" required placeholder="Enter task title...">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-align-left"></i> Description</label>
+                <textarea name="description" placeholder="Enter description..." th:text="${task.description}"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-calendar"></i> Date</label>
+                <input type="date" name="date" th:value="${task.date}" required>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-clock"></i> Time</label>
+                <input type="time" name="time" th:value="${task.time}">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-flag"></i> Priority</label>
+                <div class="priority-group">
+                    <div class="priority-option">
+                        <input type="radio" name="priority" id="low" value="Low" th:checked="${task.priority == 'Low'}">
+                        <label for="low" class="priority-label low">🟢 Low</label>
+                    </div>
+                    <div class="priority-option">
+                        <input type="radio" name="priority" id="medium" value="Medium" th:checked="${task.priority == 'Medium'}">
+                        <label for="medium" class="priority-label medium">🟡 Medium</label>
+                    </div>
+                    <div class="priority-option">
+                        <input type="radio" name="priority" id="high" value="High" th:checked="${task.priority == 'High'}">
+                        <label for="high" class="priority-label high">🔴 High</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" name="completed" id="completed" th:checked="${task.completed}">
+                <label for="completed"><i class="fas fa-check-circle"></i> Mark as completed</label>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+                <button type="button" class="btn-cancel" onclick="window.location.href='/dashboard'">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+            </div>
+        </form>
+
+        <div class="button-group" style="margin-top: 15px;">
+            <button type="button" class="btn-delete" id="deleteTaskBtn">
+                <i class="fas fa-trash"></i> Delete Task
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL DE CONFIRMATION -->
+<div id="confirmDeleteModal" class="confirm-modal">
+    <div class="confirm-modal-content">
+        <h3><i class="fas fa-trash"></i> Confirm Deletion</h3>
+        <p>Are you sure you want to delete this task?</p>
+        <div class="confirm-modal-buttons">
+            <button class="confirm-yes" id="confirmDeleteYes">Yes, Delete</button>
+            <button class="confirm-no" id="confirmDeleteNo">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/JS/edit-task.js}"></script>
+</body>
+</html>
